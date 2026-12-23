@@ -1,13 +1,24 @@
 const errorHandler = (err, req, res, next) => {
-  console.error(err.stack);
+  console.error(err.stack || err.message);
+
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ message: 'Invalid JSON payload' });
+  }
 
   if (err.name === 'ValidationError') {
     const messages = Object.values(err.errors).map((val) => val.message);
-    return res.status(400).json({ message: messages.join(', ') });
+    return res.status(400).json({
+      message: messages.join(', '),
+      errors: messages,
+    });
   }
 
   if (err.name === 'CastError') {
-    return res.status(400).json({ message: 'Invalid ID format' });
+    const message =
+      err.kind === 'ObjectId'
+        ? 'Invalid ID format'
+        : `Invalid value for ${err.path}`;
+    return res.status(400).json({ message });
   }
 
   res.status(err.statusCode || 500).json({

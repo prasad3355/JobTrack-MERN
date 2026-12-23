@@ -3,6 +3,7 @@ const router = express.Router();
 const {
   createJob,
   getJobs,
+  getJobStats,
   getJobById,
   updateJob,
   deleteJob,
@@ -10,6 +11,7 @@ const {
 
 router.post('/', createJob);
 router.get('/', getJobs);
+router.get('/stats', getJobStats);
 router.get('/:id', getJobById);
 router.put('/:id', updateJob);
 router.delete('/:id', deleteJob);
