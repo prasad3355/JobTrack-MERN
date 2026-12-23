@@ -36,8 +36,23 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color
 .filters button, button { padding: 8px 12px; border: 1px solid #d1d5db; background: #fff; border-radius: 8px; cursor: pointer; }
 .filters button.active, button[type="submit"] { background: #111827; color: #fff; border-color: #111827; }
 .layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
-.job-form { background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #e5e7eb; display: flex; flex-direction: column; gap: 10px; }
-.job-form input, .job-form select { padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 8px; }
+.job-form { background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #e5e7eb; display: flex; flex-direction: column; gap: 12px; }
+.job-form--editing { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.08); }
+.job-form__header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.job-form__header h3 { margin: 0; font-size: 16px; }
+.edit-indicator { font-size: 11px; font-weight: 600; color: #1d4ed8; background: #dbeafe; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.03em; }
+.job-form__edit-note { margin: 0; font-size: 12px; color: #4b5563; background: #f8fafc; padding: 8px 10px; border-radius: 6px; border: 1px solid #e2e8f0; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-field { display: flex; flex-direction: column; gap: 4px; }
+.form-field label { font-size: 12px; font-weight: 600; color: #374151; }
+.form-label-row { display: flex; justify-content: space-between; align-items: center; }
+.char-count { font-size: 11px; color: #6b7280; }
+.char-count--warn { color: #d97706; font-weight: 600; }
+.job-form input, .job-form select, .job-form textarea { width: 100%; padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; font-size: 14px; background: #fff; }
+.job-form textarea { resize: vertical; min-height: 76px; }
+.job-form input[aria-invalid="true"], .job-form textarea[aria-invalid="true"] { border-color: #ef4444; }
+.field-error { font-size: 12px; color: #b91c1c; }
+.form-actions button:disabled { opacity: 0.6; cursor: not-allowed; }
 .form-actions, .card-actions { display: flex; gap: 8px; }
 .job-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .job-card { background: #fff; padding: 16px; border-radius: 10px; border: 1px solid #e5e7eb; display: flex; flex-direction: column; gap: 8px; }
