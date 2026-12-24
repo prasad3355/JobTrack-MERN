@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 const express = require('express');
@@ -16,7 +15,15 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.use('/api/jobs', jobRoutes);
+app.use('/api/jobs', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+}, jobRoutes);
+
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
@@ -34,4 +41,8 @@ const startServer = async () => {
   }
 };
 
-startServer();
+if (require.main === module && !process.env.VERCEL) {
+  startServer();
+}
+
+module.exports = app;
