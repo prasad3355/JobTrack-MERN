@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const STATUSES = ['Applied', 'Interview', 'Selected', 'Rejected'];
 const PRIORITIES = ['Low', 'Medium', 'High'];
@@ -47,6 +47,7 @@ export default function JobForm({ editingJob, onSubmit, onCancel, isSubmitting =
   const [form, setForm] = useState(createEmptyForm);
   const [fieldErrors, setFieldErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const submitLockRef = useRef(false);
 
   const busy = isSubmitting || submitting;
 
@@ -111,12 +112,15 @@ export default function JobForm({ editingJob, onSubmit, onCancel, isSubmitting =
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitLockRef.current || busy) return;
+
     const errors = validate();
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       return;
     }
 
+    submitLockRef.current = true;
     setFieldErrors({});
     setSubmitting(true);
 
@@ -138,6 +142,7 @@ export default function JobForm({ editingJob, onSubmit, onCancel, isSubmitting =
         setForm(createEmptyForm());
       }
     } finally {
+      submitLockRef.current = false;
       setSubmitting(false);
     }
   };

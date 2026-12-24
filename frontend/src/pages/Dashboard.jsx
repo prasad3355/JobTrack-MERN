@@ -232,16 +232,30 @@ export default function Dashboard() {
     }
   };
 
+  const syncInsightsWithJob = useCallback((savedJob) => {
+    if (!savedJob?._id) return;
+    setUpcomingInterviews((prev) => {
+      const without = prev.filter((item) => item._id !== savedJob._id);
+      return extractUpcomingInterviews([...without, savedJob]);
+    });
+    setRecentActivity((prev) => {
+      const without = prev.filter((item) => item._id !== savedJob._id);
+      return extractRecentActivity([savedJob, ...without]);
+    });
+  }, []);
+
   const handleSubmit = async (data) => {
     setError('');
     try {
+      let res;
       if (editingJob) {
-        await updateJob(editingJob._id, data);
+        res = await updateJob(editingJob._id, data);
         showToast('Application updated successfully.');
       } else {
-        await createJob(data);
+        res = await createJob(data);
         showToast('Application added successfully.');
       }
+      syncInsightsWithJob(res?.data);
       setDrawerOpen(false);
       setEditingJob(null);
       await loadDashboard();
@@ -255,7 +269,8 @@ export default function Dashboard() {
   const handleInlineStatusChange = async (id, nextStatus) => {
     setError('');
     try {
-      await updateJob(id, { status: nextStatus });
+      const res = await updateJob(id, { status: nextStatus });
+      syncInsightsWithJob(res?.data);
       showToast(`Status updated to ${nextStatus}.`);
       await loadDashboard();
     } catch (err) {

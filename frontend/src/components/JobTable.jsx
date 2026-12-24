@@ -213,6 +213,11 @@ export default function JobTable({
                             <span className="table-company__location">· {job.location}</span>
                           )}
                         </div>
+                        {job.notes && (
+                          <span className="table-company__note" title={job.notes}>
+                            {job.notes}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </td>

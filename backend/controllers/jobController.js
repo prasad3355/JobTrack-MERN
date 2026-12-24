@@ -153,7 +153,7 @@ exports.updateJob = async (req, res, next) => {
   try {
     const payload = pickJobFields(req.body);
     const job = await Job.findByIdAndUpdate(req.params.id, payload, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     });
     if (!job) return res.status(404).json({ message: 'Job not found' });
